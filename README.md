@@ -235,4 +235,4 @@ The notebook runs without project-local imports, keeps credentials outside its c
 
 ## Qere error investigation
 
-[investigate_qere_error.ipynb](investigate_qere_error.ipynb) investigates the flagged word in Psalm 72:17. It shows the exact Unicode characters and bytes, traces the original transcription through Text-Fabric's mapping code, and checks which gematria values are omitted. The notebook includes its results and a clickable contents menu.
+[investigate_qere_error.ipynb](investigate_qere_error.ipynb) investigates the flagged word in Psalm 72:17. It shows the exact Unicode characters and bytes, traces the original transcription through Text-Fabric's mapping code, and checks which gematria values are omitted. It includes BHS scan close-ups, a direct page link, and a tested repair for the missing 97 → U+05A2 accent mapping, supported by 195 matching BHSA word slots. The repair is demonstrated in memory; released TF data is unchanged. The notebook includes its results and a clickable contents menu.

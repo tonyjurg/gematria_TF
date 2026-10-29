@@ -1,0 +1,39 @@
+{
+  "title": "Biblia Hebraica Stuttgartensia, Psalm 72:17",
+  "printedPage": 1153,
+  "pdfPageOneBased": 1186,
+  "archiveLeafZeroBased": 1185,
+  "scanUrl": "https://archive.org/details/biblia-hebraica-stuttgartensia-bhs/Biblia%20Hebraica%20Stuttgartensia%20BHS/page/n1185/mode/1up",
+  "pdfUrl": "https://archive.org/download/biblia-hebraica-stuttgartensia-bhs/Biblia%20Hebraica%20Stuttgartensia%20BHS.pdf#page=1186",
+  "accessed": "2026-10-29",
+  "copyright": "Deutsche Bibelgesellschaft, Stuttgart. Scan excerpts are excluded from the repository's code, documentation and data licenses.",
+  "purpose": "Small facsimile quotations for analysis of one qere and its accent.",
+  "sourcePdfSha256": "90267d2753e31e089c2a6f4bf8ec321faecc80174046cae121ef79b6d6151797",
+  "rendering": "Poppler pdftoppm; direct page crops, no retouching or reconstructed glyphs. Coordinates refer to the page rendered with -scale-to.",
+  "images": {
+    "bhs-psalm72-17-detail.png": {
+      "scaleTo": 4400,
+      "x": 230,
+      "y": 2800,
+      "width": 2350,
+      "height": 285,
+      "sha256": "3c47f83f947224922ab8f6af3c29bb357bcebff7ad2839c3ae89aee5fbea52b1"
+    },
+    "bhs-psalm72-17-word.png": {
+      "scaleTo": 6600,
+      "x": 1970,
+      "y": 4190,
+      "width": 230,
+      "height": 225,
+      "sha256": "1788ec7fa8d11569272e43298a474cfb91b83ad127feca939af6dea84c71ba18"
+    },
+    "bhs-psalm72-17-margin.png": {
+      "scaleTo": 6600,
+      "x": 460,
+      "y": 4170,
+      "width": 270,
+      "height": 245,
+      "sha256": "70cf72e14bd6ff67521e94e9f3e5521f5e715d6474163016a5ce9e03a215bec0"
+    }
+  }
+}

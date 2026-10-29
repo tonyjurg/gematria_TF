@@ -64,3 +64,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ## TJ Engineering footer mark
 
 The footer uses the existing TJ Engineering mark from https://tj-engineering.github.io/assets/logos/TJE_black.png to identify this TJ Engineering project. The mark retains its owner's rights; the documentation license does not grant rights to the brand mark.
+
+
+## BHS facsimile excerpts
+
+The three images in docs/assets/qere-investigation/ quote Psalm 72:17 and its marginal reading from *Biblia Hebraica Stuttgartensia*, Deutsche Bibelgesellschaft, Stuttgart, printed p. 1153. These small excerpts support textual and encoding analysis. Copyright remains with the publisher; this repository's MIT, CC BY and CC BY-NC licenses do not apply to the images or their copies embedded in notebook outputs. Source links, access date, PDF checksum and crop coordinates are recorded in that directory's provenance.json.
