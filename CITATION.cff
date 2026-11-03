@@ -10,7 +10,7 @@ date-released: 2026-10-02
 url: https://github.com/tonyjurg/gematria_TF
 license: MIT
 references:
-  - type: data
+  - type: source data
     title: "Hebrew Text Database ETCBC4b"
     doi: 10.17026/dans-z6y-skyh
     authors:
