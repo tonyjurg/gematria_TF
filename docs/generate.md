@@ -7,7 +7,7 @@ You do not need to generate anything to use the committed dataset. These instruc
 From the repository root, after [setting up Python](getting-started.md):
 
 ```console
-python create_gematria_features.py --fetch --readings ketiv qere --output output/reproduced/2021
+python -m gematria_tf.cli --fetch --readings ketiv qere --output output/reproduced/2021
 ```
 
 This writes the five methods for lexeme, word, and full representations, with identity transformation and both readings. It creates **36 feature files** and a provenance manifest. It does not overwrite the dataset in `tf/2021`.
@@ -17,7 +17,7 @@ Use an **empty output directory** for each run. The generator refuses to mix res
 ## Try a small sample first
 
 ```console
-python create_gematria_features.py --fetch --limit 100 --readings ketiv qere --output output/sample/2021
+python -m gematria_tf.cli --fetch --limit 100 --readings ketiv qere --output output/sample/2021
 ```
 
 `--limit 100` selects the first 100 word slots and labels the output as partial. Full forms are still reconstructed from the complete source, so a group is not cut off at the sample boundary.
@@ -25,7 +25,7 @@ python create_gematria_features.py --fetch --limit 100 --readings ketiv qere --o
 ## Add Atbash and Albam
 
 ```console
-python create_gematria_features.py --fetch --readings ketiv qere --transforms identity atbash albam --output output/extended/2021
+python -m gematria_tf.cli --fetch --readings ketiv qere --transforms identity atbash albam --output output/extended/2021
 ```
 
 This produces **75 numerical features** plus the 11 audit features. Transformation names appear in the feature names (`ident` for `identity`; `atbash` and `albam` unchanged), so their values remain distinct from the identity results.
