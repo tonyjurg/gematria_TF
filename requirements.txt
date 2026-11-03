@@ -1,1 +1,1 @@
-text-fabric[github]==13.1.0
+text-fabric[github]==13.1.1
