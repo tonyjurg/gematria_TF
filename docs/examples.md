@@ -1,5 +1,17 @@
 # Worked examples
 
+The [predicate verb and direct-object notebook](use_cases/use_case_5_verb_object_gematria.ipynb) tests both matching clause occurrences and distinct lexical pairs against shuffled object assignments within each book and language.
+
+The [Hebrew construct-chain notebook](use_cases/use_case_6_construct_chains.ipynb) compares construct nouns with their dependents. The [attributive-adjective notebook](use_cases/use_case_7_attributive_adjectives.ipynb) compares nouns with agreeing adjectives. Both use BHSA syntactic links and report a role-preserving shuffle test.
+
+The [personal-name pairs notebook](use_cases/use_case_3_personal_name_pairs.ipynb) searches the full Tanakh for BHSA sentences containing two different personal-name spellings with equal standard gematria and compares the count with a within-book shuffle.
+
+The [name–noun notebook](use_cases/use_case_4_name_noun_echoes.ipynb) finds verses containing a personal name and a common noun with equal standard gematria and ranks the pairs by distinct verses.
+
+Open the [Genesis 1:1 use-case notebook](use_cases/use_case_1_genesis_gematria.ipynb) to load BHSA with the gematria module and calculate a verse total.
+
+The [noun sums notebook](use_cases/use_case_2_noun_sums.ipynb) searches BHSA sentences for three nouns where two gematria values add up to the third, in any reading order.
+
 These examples use the committed dataset with its matching BHSA source. Run them from the repository folder after completing [Getting started](getting-started.md).
 
 ## Prepare the features
