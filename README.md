@@ -11,15 +11,7 @@ For example, the standard value of `שלום` is **376**. With extended final-le
 
 The generated dataset is ready to use in [`tf/2021`](tf/2021). It covers **426,590 word slots**, including Hebrew and Aramaic, and contains **25 numerical features and 11 audit features**. It extends BHSA 2021 and must be loaded alongside the matching BHSA source. The exact source commit and checksums are recorded in [`provenance/2021/manifest.json`](provenance/2021/manifest.json).
 
-## Application using this dataset
 
-<a href="https://tonyjurg.github.io/parasha-gematria-browser/"><img src="docs/assets/parasha-gematria-browser.svg" alt="Parasha Gematria Browser logo" width="112" height="112"></a>
-
-[**Parasha Gematria Browser**](https://github.com/tonyjurg/parasha-gematria-browser) is an application built on this Text-Fabric dataset. It provides an interactive reader for all 54 Torah portions: choose a gematria method, text representation, and ketiv or qere reading, then select a word to find matching verses, sentences, clauses, or phrases within the chosen portion. You can also find passages containing two or more words with the same value.
-
-Its exporter reads the numerical features and full-word boundaries from `gematria_TF`, combines them with BHSA text and linguistic annotations and BHSaddons portion information, and produces static files for the browser. The application uses the dataset's calculated values; readers can explore them online without installing Python or Text-Fabric.
-
-[Open the browser](https://tonyjurg.github.io/parasha-gematria-browser/) · [Source code and documentation](https://github.com/tonyjurg/parasha-gematria-browser) · [Browser guide](https://tonyjurg.github.io/parasha-gematria-browser/info.html)
 
 ## What is `gematria_tf`?
 
@@ -42,6 +34,15 @@ print(calculate("שלום"))  # 376
 Run this from the repository root with its Python environment selected. Python finds the local `gematria_tf` directory there. Installing `requirements-notebooks.txt` installs the external dependencies; the library's own source comes with the repository and has no separate installation step. If an import reports `ModuleNotFoundError: No module named 'gematria_tf'`, check that your notebook's working directory is the repository root.
 
 [Text-Fabric](https://annotation.github.io/text-fabric/tf/) is the external library imported as `tf`. It loads and writes the feature files. The `calculate()` function can work directly on a Hebrew string without loading Text-Fabric or BHSA. To use the already-generated dataset, load `tf/2021/` alongside BHSA through Text-Fabric; no `gematria_tf` import is needed.
+## Application using this dataset
+
+<a href="https://tonyjurg.github.io/parasha-gematria-browser/"><img src="docs/assets/parasha-gematria-browser.svg" alt="Parasha Gematria Browser logo" width="112" height="112"></a>
+
+[**Parasha Gematria Browser**](https://github.com/tonyjurg/parasha-gematria-browser) is an application built on this Text-Fabric dataset. It provides an interactive reader for all 54 Torah portions: choose a gematria method, text representation, and ketiv or qere reading, then select a word to find matching verses, sentences, clauses, or phrases within the chosen portion. You can also find passages containing two or more words with the same value.
+
+Its exporter reads the numerical features and full-word boundaries from `gematria_TF`, combines them with BHSA text and linguistic annotations and BHSaddons portion information, and produces static files for the browser. The application uses the dataset's calculated values; readers can explore them online without installing Python or Text-Fabric.
+
+[Open the browser](https://tonyjurg.github.io/parasha-gematria-browser/) · [Source code and documentation](https://github.com/tonyjurg/parasha-gematria-browser) · [Browser guide](https://tonyjurg.github.io/parasha-gematria-browser/info.html)
 
 ## Where to start
 
@@ -167,6 +168,12 @@ To check the committed dataset against BHSA and the worked examples, run `python
 | `scripts/` | Dataset verification, source auditing, and documentation build |
 | `tests/` | Numerical examples, normalization, grouping, export/reload, and notebook checks |
 | `output/` | Ignored local samples and generated artifacts |
+
+## Responsible disclosure
+
+This project was created with assistance from OpenAI Codex. The human
+maintainer remains responsible for reviewing, testing, and accepting all code
+and documentation changes.
 
 ## Sources, licenses, and citation
 
