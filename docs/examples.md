@@ -2,7 +2,7 @@
 
 The [predicate verb and direct-object notebook](https://github.com/tonyjurg/gematria_TF/blob/main/docs/use_cases/use_case_5_verb_object_gematria.ipynb) tests both matching clause occurrences and distinct lexical pairs against shuffled object assignments within each book and language.
 
-The [Hebrew construct-chain notebook](https://github.com/tonyjurg/gematria_TF/blob/main/docs/use_cases/use_case_6_construct_chains.ipynb) compares construct nouns with their dependents. The [attributive-adjective notebook](use_cases/use_case_7_attributive_adjectives.ipynb) compares nouns with agreeing adjectives. Both use BHSA syntactic links and report a role-preserving shuffle test.
+The [Hebrew construct-chain notebook](https://github.com/tonyjurg/gematria_TF/blob/main/docs/use_cases/use_case_6_construct_chains.ipynb) compares construct nouns with their dependents. The [attributive-adjective notebook](https://github.com/tonyjurg/gematria_TF/blob/main/docs/use_cases/use_case_7_attributive_adjectives.ipynb) compares nouns with agreeing adjectives. Both use BHSA syntactic links and report a role-preserving shuffle test.
 
 The [personal-name pairs notebook](https://github.com/tonyjurg/gematria_TF/blob/main/docs/use_cases/use_case_3_personal_name_pairs.ipynb) searches the full Tanakh for BHSA sentences containing two different personal-name spellings with equal standard gematria and compares the count with a within-book shuffle.
 
