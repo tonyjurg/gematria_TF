@@ -7,7 +7,7 @@ All five methods operate on consonants. Vowels, cantillation marks, punctuation,
 Method | Rule | Value of שלום
 ---|---|---:
 **Mispar Hechrechi** (`hechrechi`) | Standard letter values: א–ט = 1–9; י–צ = 10–90; ק–ת = 100–400 | 376
-**Mispar Gadol** (`gadol`) | Standard values, but final ך ם ן ף ץ receive 500, 600, 700, 800, 900 | 936
+**Mispar Gadol** (`gadol`) | Standard values, but final <span lang="he" dir="rtl"> ך </span><span lang="he" dir="rtl"> ם </span><span lang="he" dir="rtl"> ן </span><span lang="he" dir="rtl"> ף </span> &nbsp; receive 500, 600, 700, 800, 900 | 936
 **Mispar Sidduri** (`sidduri`) | Positions in the 22-letter alphabet; final letters share their base letter’s position | 52
 **Mispar Katan** (`katan`) | Reduce each standard letter value to one digit, then sum the results | 16
 **Mispar Katan Mispari** (`katan_mispari`) | Reduce the total Hechrechi value repeatedly to a single digit | 7
