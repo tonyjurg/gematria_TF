@@ -1,0 +1,191 @@
+{
+  "repo_notes": [
+    {
+      "content": "gematria_TF is a Text-Fabric add-on dataset of Hebrew gematria features over ETCBC BHSA 2021, plus the local Python package that generates it. Three related names: gematria_TF = the repo/project; gematria_tf/ = the calculable library (calculator, normalization, representations, BHSA adapter, generator, CLI); tf/2021/ = the published .tf feature files. Always load the add-on alongside the matching BHSA 2021 source. Prefer documenting: (1) the domain model (methods, representations, readings, transforms), (2) feature naming and audit fields, (3) how to load and use tf/2021, (4) provenance/reproducibility via provenance/2021/manifest.json and bhsa-lock.json. Code lives under gematria_tf/; user-facing guides under docs/; published data under tf/2021/.",
+      "author": "maintainer"
+    },
+    {
+      "content": "Feature naming is systematic: gem_<method>_<representation>_<reading>_<transform>, e.g. gem_hechrechi_full_ketiv_ident. Methods: hechrechi, gadol, sidduri, katan, katan_mispari. Representations: lexeme, word, full. Readings: ketiv, qere (lexeme features are shared). Published dataset uses identity transform; atbash and albam can be generated separately. Full-form values repeat on every constituent slot—when counting full forms, filter with gem_full_start_ketiv / gem_full_start_qere. One known qere anomaly: Psalm 72:17 node 322495 (literal digits 97) is flagged in gem_qere_error; ketiv remains available. Absent value means unavailable, not zero.",
+      "author": "maintainer"
+    },
+    {
+      "content": "Key source files: gematria_tf/calculator.py (letter values and methods), normalization.py, representations.py (lexeme/word/full, ketiv/qere, full-form grouping), bhsa.py + bhsa-lock.json (pinned source), generator.py (export pipeline), cli.py. Docs: docs/getting-started.md, methods.md, representations.md, features.md, generate.md, validation.md, technical.md, publishing.md. Notebooks: create_gematria_features.ipynb (generation), genesis1_duplicate_gematria.ipynb (analysis). Downstream app: tonyjurg/parasha-gematria-browser. Split licensing: MIT (code), CC BY-NC 4.0 (data), CC BY 4.0 (docs/notebooks).",
+      "author": "maintainer"
+    }
+  ],
+  "pages": [
+    {
+      "title": "Overview",
+      "purpose": "What gematria_TF is: a Text-Fabric add-on of gematria numerical features over BHSA 2021 (426,590 word slots; 25 numeric + 11 audit features). Explain the three names (gematria_TF repo, gematria_tf package, tf/2021 dataset), repo layout, how the add-on relates to BHSA, and link to child pages (Getting Started, Domain Model, Dataset, Package, QA, Docs site, Licensing).",
+      "page_notes": [
+        {
+          "content": "Lead with the שלום example (hechrechi 376 vs gadol 936). Mention Parasha Gematria Browser as a consumer. Point readers to docs/index.md and README sections 'What is gematria_tf?' and 'Where to start'."
+        }
+      ]
+    },
+    {
+      "title": "Getting Started",
+      "purpose": "How to install Python 3.11+, create a venv, install requirements (requirements.txt / requirements-notebooks.txt / requirements-dev.txt), load the published tf/2021 features with Text-Fabric alongside BHSA 2021, run a minimal query, and optionally generate a smoke sample via CLI or the generation notebook.",
+      "parent": "Overview",
+      "page_notes": [
+        {
+          "content": "Ground in docs/getting-started.md. Emphasize: working directory must be repo root for local gematria_tf imports; published features need no gematria_tf import—only Text-Fabric + BHSA + path to tf/2021."
+        }
+      ]
+    },
+    {
+      "title": "Worked Examples and Notebooks",
+      "purpose": "Document docs/examples.md, create_gematria_features.ipynb (inspect methods, export 100-slot sample, reload check), and genesis1_duplicate_gematria.ipynb (duplicate values in Genesis 1 under hechrechi/gadol; full-form caveats).",
+      "parent": "Overview",
+      "page_notes": [
+        {
+          "content": "Note that the Genesis notebook uses only published features (no local package import). Generation notebook requires repo-root cwd and pinned BHSA fetch on first run."
+        }
+      ]
+    },
+    {
+      "title": "Licensing and Attribution",
+      "purpose": "Split licensing: MIT for Python code (LICENSE), CC BY-NC 4.0 for BHSA-derived data and audit excerpts (LICENSE-DATA.md), CC BY 4.0 for docs and notebook prose (LICENSE-DOCS.md). Cover THIRD_PARTY_NOTICES.md, CITATION.cff, and required citations (this software, BHSA DOI, exact source commit from provenance manifest).",
+      "parent": "Overview",
+      "page_notes": [
+        {
+          "content": "Align with docs/legal.md and docs/sources.md. Stress that numerical equality follows chosen conventions and does not by itself prove authorial intent."
+        }
+      ]
+    },
+    {
+      "title": "Gematria Domain Model",
+      "purpose": "Conceptual core: the feature matrix produced by combining numerical methods × text representations × readings × letter transformations. Define each axis at a high level and link to the detail pages for methods, representations/readings, and normalization.",
+      "page_notes": [
+        {
+          "content": "Use the naming pattern gem_<method>_<representation>_<reading>_<transform> as the organizing principle. Published matrix is identity-only; atbash/albam are generation options."
+        }
+      ]
+    },
+    {
+      "title": "Numerical Methods and Transformations",
+      "purpose": "Define hechrechi, gadol, sidduri, katan, and katan_mispari (including final-letter handling and digital-root behaviour). Document identity, atbash, and albam transforms and how they interact with final letters. Point to gematria_tf/calculator.py and docs/methods.md.",
+      "parent": "Gematria Domain Model",
+      "page_notes": [
+        {
+          "content": "Include the שלום table from the README. Clarify: katan reduces letter values then sums; katan_mispari is the digital root of the hechrechi total; empty string → 0 for katan_mispari. After atbash/albam, gadol and hechrechi agree because finals are folded to base forms."
+        }
+      ]
+    },
+    {
+      "title": "Text Representations and Readings",
+      "purpose": "Explain lexeme (lex_utf8), word (slot consonants), and full (consecutive slots joined across empty trailers within a verse; maqaf ends group). Cover ketiv vs qere policy, shared lexeme features, Aramaic inclusion, full-form start/end audit features, and the Psalm 72:17 qere error. Point to representations.py and docs/representations.md.",
+      "parent": "Gematria Domain Model",
+      "page_notes": [
+        {
+          "content": "Highlight Genesis 1:1 בראשית split (ב=2, ראשית=911, full=913) and the rule: when counting full forms, select nodes where node == gem_full_start_ketiv (or qere equivalent)."
+        }
+      ]
+    },
+    {
+      "title": "Normalization Policy",
+      "purpose": "Unicode normalization, consonant stripping / vowel removal, how the policy string is recorded in feature metadata, and the implementation in gematria_tf/normalization.py.",
+      "parent": "Gematria Domain Model"
+    },
+    {
+      "title": "The gematria_tf Package",
+      "purpose": "Architecture of the local Python library under gematria_tf/: public calculate() API, BHSA access, calculation, generation pipeline, and CLI. Link to child pages for source pinning, generation, and CLI.",
+      "page_notes": [
+        {
+          "content": "Package is used in-repo (no separate install step). Imports resolve when cwd is the repository root. Text-Fabric is an external dependency for load/write; calculate() works on bare Hebrew strings without TF or BHSA."
+        }
+      ]
+    },
+    {
+      "title": "BHSA Source Acquisition and Pinning",
+      "purpose": "How bhsa.py downloads/locates BHSA via Text-Fabric, how bhsa-lock.json pins commit and checksums, where data lives in the text-fabric-data tree, and scripts that audit the source.",
+      "parent": "The gematria_tf Package"
+    },
+    {
+      "title": "Feature Generation Pipeline",
+      "purpose": "generator.py flow: feature selection, output-directory validation, metadata assembly, TF write, round-trip reload verification of every node/value pair, and emission of provenance/manifest.json.",
+      "parent": "The gematria_tf Package"
+    },
+    {
+      "title": "Command-Line Interface",
+      "purpose": "gematria_tf.cli / python -m gematria_tf.cli flags: --fetch, --limit, --readings, --transforms, --output, and related helpers under scripts/. Show smoke vs full regeneration examples from the README.",
+      "parent": "The gematria_tf Package",
+      "page_notes": [
+        {
+          "content": "Both output directory and its external provenance path must be unused. Committed tf/2021 is the published dataset; regeneration should target a fresh path such as output/reproduced/2021."
+        }
+      ]
+    },
+    {
+      "title": "The Dataset (tf/2021)",
+      "purpose": "Overview of the published add-on under tf/2021: coverage (426,590 slots, Hebrew + Aramaic), 25 numeric + 11 audit features, requirement to load with matching BHSA 2021, and links to the feature catalogue and provenance pages.",
+      "page_notes": [
+        {
+          "content": "Emphasize that this is an add-on: BHSA core features (otype, oslots, text, lex, etc.) come from the BHSA dataset; gem_* features come from this repo."
+        }
+      ]
+    },
+    {
+      "title": "Feature Catalogue and Naming Convention",
+      "purpose": "Full catalogue of gem_* features, the naming convention, .tf file format and headers/metadata, and audit features (gem_text_*, gem_full_start/end, gem_has_qere, gem_qere_error). Align with docs/features.md.",
+      "parent": "The Dataset (tf/2021)"
+    },
+    {
+      "title": "Provenance and Reproducibility",
+      "purpose": "Contents of provenance/2021/manifest.json (checksums, coverage stats, generation settings, software versions), verify_dataset.py, .gitattributes handling of .tf files, and how to confirm a local regeneration matches the published set.",
+      "parent": "The Dataset (tf/2021)"
+    },
+    {
+      "title": "Quality Assurance",
+      "purpose": "How correctness is established: unit/integration tests, validation documentation, CI, and the BHSA source audit. Link to Test Suite, CI Workflows, and Validation Results.",
+      "page_notes": [
+        {
+          "content": "Primary references: tests/, docs/validation.md, docs/bhsa-audit.md, .github/workflows/."
+        }
+      ]
+    },
+    {
+      "title": "Test Suite",
+      "purpose": "pytest.ini and tests/: calculator correctness, representations/grouping, generator export/reload, BHSA download/pinning, and notebook execution checks.",
+      "parent": "Quality Assurance"
+    },
+    {
+      "title": "CI Workflows",
+      "purpose": "GitHub Actions: tests.yml (matrix build and bhsa-smoke job), docs.yml (site deployment), and Dependabot configuration.",
+      "parent": "Quality Assurance"
+    },
+    {
+      "title": "Validation Results",
+      "purpose": "Documented numerical tests, file round-trips, coverage checks in docs/validation.md and the BHSA audit (docs/bhsa-audit.md / bhsa-audit.json).",
+      "parent": "Quality Assurance"
+    },
+    {
+      "title": "Documentation Site",
+      "purpose": "Dependency-light static documentation site built from docs/, its theming, and how it is published. Link to build pipeline and templates/assets pages.",
+      "page_notes": [
+        {
+          "content": "See docs/publishing.md and scripts related to the site build. Site sources live under docs/ with assets and _site templates."
+        }
+      ]
+    },
+    {
+      "title": "build_docs.py Pipeline",
+      "purpose": "How the docs build works: PAGES registry, markdown rendering, link rewriting and validation, output under the site directory, .nojekyll, and GitHub Pages publishing.",
+      "parent": "Documentation Site"
+    },
+    {
+      "title": "Templates, Styles and Assets",
+      "purpose": "docs/_site/template.html, style.css, site.js, logos, favicon, and other assets under docs/assets/.",
+      "parent": "Documentation Site"
+    },
+    {
+      "title": "Glossary",
+      "purpose": "Concise definitions with code or docs pointers: BHSA, Text-Fabric, node feature, slot, ketiv/qere, lexeme, full form, hechrechi/gadol/sidduri/katan/katan_mispari, atbash/albam, identity transform, manifest, lock file, coverage, add-on dataset, otype/oslots, qere error, smoke run.",
+      "page_notes": [
+        {
+          "content": "Keep entries short and link to the Domain Model, Dataset, or Package pages rather than duplicating long explanations."
+        }
+      ]
+    }
+  ]
+}
