@@ -40,7 +40,7 @@ source .venv/bin/activate
 Install the runtime dependencies:
 
 ```console
-python -m pip install "text-fabric[github]==13.1.1"
+python -m pip install "text-fabric[github]==13.1.2"
 ```
 
 The project defines a local Python package named [`gematria_tf`](../gematria_tf/) in this repository. It supplies the calculator and generator used by the production notebook and CLI. Run those from the repository root so Python can find the package; no separate installation step is needed. Text-Fabric is the external dependency imported as `tf`. Loading the published `.tf` dataset through Text-Fabric does not require importing `gematria_tf`.

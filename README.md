@@ -1,9 +1,10 @@
 # gematria_TF
 
-[![Tests](https://github.com/tonyjurg/gematria_TF/actions/workflows/tests.yml/badge.svg)](https://github.com/tonyjurg/gematria_TF/actions/workflows/tests.yml)
+[![Project Status: WIP – Initial development is in progress, but there has not yet been a stable, usable release suitable for the public.](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip) [![Tests](https://github.com/tonyjurg/gematria_TF/actions/workflows/tests.yml/badge.svg)](https://github.com/tonyjurg/gematria_TF/actions/workflows/tests.yml)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-blue)](https://www.python.org/) ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)
 [![Code: MIT](https://img.shields.io/badge/Code-MIT-blue)](LICENSE)
 [![Data: CC BY-NC 4.0](https://img.shields.io/badge/Data-CC_BY--NC_4.0-lightgrey)](LICENSE-DATA.md) 
+[![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/tonyjurg/gematria_TF)
 
 Gematria assigns numerical values to Hebrew letters and adds them to give a word's value. This project makes those calculations available as [Text-Fabric](https://annotation.github.io/text-fabric/tf/) features for the [ETCBC BHSA](https://etcbc.github.io/bhsa/) Hebrew Bible. You can compare values while keeping each result connected to its word, verse, and linguistic annotations.
 
