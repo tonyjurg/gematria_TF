@@ -10,7 +10,15 @@ From the repository root, after [setting up Python](getting-started.md):
 python -m gematria_tf.cli --fetch --readings ketiv qere --output output/reproduced/2021
 ```
 
-This writes the five methods for lexeme, word, and full representations, with identity transformation and both readings. It creates **36 feature files** and a provenance manifest. It does not overwrite the dataset in `tf/2021`.
+This writes the five methods for lexeme, word, and full representations, with identity transformation and both readings. It creates the **36 base feature files** and a provenance manifest. It does not overwrite the dataset in `tf/2021`.
+
+Generate the four additional Torah-wide TF-IDF and edge features separately, using the existing gematria inputs:
+
+```console
+python -m gematria_tf.torah_edges --output output/torah-edges/2021
+```
+
+See [Torah-wide TF-IDF and matching edges](torah-edges.md) for preflight, cutoff, method, representation, document unit, and spelling/scope filters.
 
 Use an **empty output directory** for each run. The generator refuses to mix results from different policies in an existing directory.
 

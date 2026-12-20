@@ -1,6 +1,6 @@
 # Feature catalogue
 
-The dataset provides **25 gematria values** and **11 supporting features** for BHSA 2021, covering Hebrew and Aramaic. Each table gives a readable label and explains what the feature contains. The smaller name below each label is the exact name to use in Text-Fabric.
+The dataset provides **25 gematria values** and **11 supporting features** for BHSA 2021, covering Hebrew and Aramaic, plus four features for [Torah-wide gematria TF-IDF connections](torah-edges.md). Each table gives a readable label and explains what the feature contains. The smaller name below each label is the exact name to use in Text-Fabric.
 
 ## Reading the tables
 
@@ -112,4 +112,17 @@ Feature | What this means | Entries
 One malformed qere at **word node 322495 (Psalm 72:17)** is recorded in `gem_qere_error`. Its qere text and numerical values are unavailable; its written-text and dictionary-form values remain present. This explains the coverage of 426,589 for affected features. Start/end identifiers remain available.
 
 For exact definitions and provenance, see [Methods and conventions](methods.md), [Text representations](representations.md), the [Source audit](bhsa-audit.md), and the [Dataset manifest](../provenance/2021/manifest.json).
+
+## Torah-wide TF-IDF and matching edges
+
+The published features use standard gematria of reconstructed full ketiv words, with verse-level TF and document frequency measured across the entire Torah. Node features occur only on the first BHSA slot of each positive-valued full word.
+
+| Feature | Type | Meaning | Entries |
+|---|---|---|---:|
+| [`gem_df_hechrechi_full_ketiv_torah`](../tf/2021/gem_df_hechrechi_full_ketiv_torah.tf) | Node (int) | Number of Torah verses containing the value | 79,886 |
+| [`gem_idf_hechrechi_full_ketiv_torah`](../tf/2021/gem_idf_hechrechi_full_ketiv_torah.tf) | Node (int) | Smoothed Torah-wide IDF × 1,000 | 79,886 |
+| [`gem_tfidf_hechrechi_full_ketiv_torah`](../tf/2021/gem_tfidf_hechrechi_full_ketiv_torah.tf) | Node (int) | Verse-level TF-IDF × 1,000 | 79,886 |
+| [`gem_match_hechrechi_full_ketiv_torah`](../tf/2021/gem_match_hechrechi_full_ketiv_torah.tf) | Weighted edge (int) | Equal value, both unrounded scores ≥ 0.50; weight = lower score × 1,000 | 534,970 directed edges |
+
+For generation, filtering and query examples, see the [TF-IDF and edge guide](torah-edges.md).
 

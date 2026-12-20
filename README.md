@@ -10,7 +10,11 @@ Gematria assigns numerical values to Hebrew letters and adds them to give a word
 
 For example, the standard value of `שלום` is **376**. With extended final-letter values (Mispar Gadol), it is **936**. Both are included, with names that tell you which convention was used.
 
-The generated dataset is ready to use in [`tf/2021`](tf/2021). It covers **426,590 word slots**, including Hebrew and Aramaic, and contains **25 numerical features and 11 supporting features**. It extends BHSA 2021 and must be loaded alongside the matching BHSA source. The exact source commit and checksums are recorded in [`provenance/2021/manifest.json`](provenance/2021/manifest.json).
+The generated dataset is ready to use in [`tf/2021`](tf/2021). It covers **426,590 word slots**, including Hebrew and Aramaic, and contains **25 numerical features, 11 supporting features, three Torah-wide TF-IDF node features and one weighted edge feature**. It extends BHSA 2021 and must be loaded alongside the matching BHSA source. The exact source commit and checksums are recorded in [`provenance/2021/manifest.json`](provenance/2021/manifest.json) and [`provenance/2021/torah-edges.json`](provenance/2021/torah-edges.json).
+
+## Torah-wide gematria connections
+
+The weighted edge feature `gem_match_hechrechi_full_ketiv_torah` connects reconstructed written words of equal standard gematria value when both verse-level TF-IDF scores reach 0.50. IDF uses all five Torah books together (5,853 verses). There are **267,485 unique pairs** (534,970 directed edges, because both directions are stored). Node scores and edge weights are integers scaled by 1,000. See the [TF-IDF and edge guide](docs/torah-edges.md) for formulas, querying, configurable cutoffs and other methods.
 
 
 
@@ -163,7 +167,7 @@ To check the committed dataset against BHSA and the worked examples, run `python
 
 | Location | Contents |
 |---|---|
-| `gematria_tf/` | Calculator, Unicode normalization, BHSA adapter, grouping rules, exporter, CLI, and source lock |
+| `gematria_tf/` | Calculator, Unicode normalization, BHSA adapter, grouping rules, exporter, CLI, Torah edge generator, and source lock |
 | `tf/2021/` | Published add-on features; BHSA's core features are loaded separately |
 | `provenance/2021/` | Source and output hashes, generation settings, and software versions |
 | `docs/` | User guides, technical reference, and source audit |

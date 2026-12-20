@@ -20,6 +20,7 @@ PAGES = [
     ("methods", "Methods & conventions", "Explore"),
     ("examples", "Worked examples", "Explore"),
     ("features", "Feature catalogue", "Explore"),
+    ("torah-edges", "Torah TF-IDF connections", "Explore"),
     ("technical", "Technical reference", "Reference"),
     ("generate", "Regenerate or extend", "Reference"),
     ("sources", "Sources & citation", "Reference"),

@@ -7,7 +7,7 @@
 <div class="facts" aria-label="Dataset at a glance">
   <div><strong>426,590</strong><span>BHSA word slots</span></div>
   <div><strong>5</strong><span>numerical methods</span></div>
-  <div><strong>36</strong><span>Text-Fabric features</span></div>
+  <div><strong>40</strong><span>Text-Fabric features</span></div>
 </div>
 
 <div class="actions">
@@ -46,7 +46,7 @@ For example, BHSA divides <span lang="he" dir="rtl">בראשית</span> into two
 
 ## What is included?
 
-The published files contain **25 numerical features** and **11 supporting features**: the five methods applied to lexemes, wordforms, and full forms, with separate **ketiv** (written) and **qere** (recorded reading) values where relevant. Lexemes are shared between readings.
+The published files contain **25 numerical features** and **11 supporting features**: the five methods applied to lexemes, wordforms, and full forms, with separate **ketiv** (written) and **qere** (recorded reading) values where relevant. Lexemes are shared between readings. Four additional [Torah-wide TF-IDF features](torah-edges.md) provide scores and weighted connections between equal-gematria full words.
 
 Both Biblical Hebrew and Aramaic are included. The base is **BHSA 2021**, verified as the latest upstream data version on 1 October 2026. The exact source snapshot is recorded for reproducibility. These files extend BHSA; they do not replace it.
 

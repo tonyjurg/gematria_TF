@@ -1,5 +1,13 @@
 # Validation results
 
+## Torah-wide TF-IDF and matching edges
+
+- The four new features use BHSA 2021's complete Torah: 5,853 verses, 79,886 positive-valued full ketiv words, and 1,033 distinct values.
+- At cutoff 0.50, exactly 15,112 nodes qualify and 15,016 have an edge: 267,485 unique pairs, stored as 534,970 symmetric directed edges.
+- Text-Fabric export/reload compared all four generated dictionaries. `scripts/verify_dataset.py` recomputes all scores, checks both manifests and checks every edge's equality, threshold, symmetry, weight and total count. The original 36 feature checksums remain unchanged.
+- Four focused tests passed on Text-Fabric 11.3.0 and 13.1.0 (including empty-edge export, raw-score cutoff, and exact comparison of filtering with brute-force pair generation). The full published data also loaded and verified with both versions.
+- Preflight checks completed for the different-spelling/across-book filter, chapter and BHSaddons parasha document units, Gadol lexemes, and full qere forms. The exact package version used to generate the published files is recorded in [the edge manifest](../provenance/2021/torah-edges.json).
+
 ## Genesis 1 example and clean TF layout — 5 October 2026
 
 - 53 tests passed, including provenance placement, complete duplicate verse listings, separation of numerical methods, and the optional different-spellings filter.
