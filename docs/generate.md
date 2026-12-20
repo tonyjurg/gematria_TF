@@ -28,7 +28,7 @@ python -m gematria_tf.cli --fetch --limit 100 --readings ketiv qere --output out
 python -m gematria_tf.cli --fetch --readings ketiv qere --transforms identity atbash albam --output output/extended/2021
 ```
 
-This produces **75 numerical features** plus the 11 audit features. Transformation names appear in the feature names (`ident` for `identity`; `atbash` and `albam` unchanged), so their values remain distinct from the identity results.
+This produces **75 numerical features** plus the 11 supporting features. Transformation names appear in the feature names (`ident` for `identity`; `atbash` and `albam` unchanged), so their values remain distinct from the identity results.
 
 ## Other choices
 
@@ -37,6 +37,10 @@ Option | Effect
 `--methods hechrechi gadol` | Generate only the named numerical methods
 `--readings ketiv` | Use the written text; lexeme features remain included
 `--language hebrew` | Omit Aramaic slots from output
+`--output DIR` | Destination for the `.tf` files. Must be new or empty. The default, `tf/2021`, already holds the published dataset and is refused, so always set this
+`--readings ketiv qere` | Choose readings. Default: `ketiv` only, so pass both to match the published dataset
+`--transforms identity atbash albam` | Choose letter transformations. Default: `identity` only
+`--limit N` | Use only the first N selected word slots; output is labelled partial
 `--fetch` | Obtain BHSA through Text-Fabric in its standard data directory
 `--help` | Show all options
 

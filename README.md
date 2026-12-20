@@ -9,7 +9,7 @@ Gematria assigns numerical values to Hebrew letters and adds them to give a word
 
 For example, the standard value of `שלום` is **376**. With extended final-letter values (Mispar Gadol), it is **936**. Both are included, with names that tell you which convention was used.
 
-The generated dataset is ready to use in [`tf/2021`](tf/2021). It covers **426,590 word slots**, including Hebrew and Aramaic, and contains **25 numerical features and 11 audit features**. It extends BHSA 2021 and must be loaded alongside the matching BHSA source. The exact source commit and checksums are recorded in [`provenance/2021/manifest.json`](provenance/2021/manifest.json).
+The generated dataset is ready to use in [`tf/2021`](tf/2021). It covers **426,590 word slots**, including Hebrew and Aramaic, and contains **25 numerical features and 11 supporting features**. It extends BHSA 2021 and must be loaded alongside the matching BHSA source. The exact source commit and checksums are recorded in [`provenance/2021/manifest.json`](provenance/2021/manifest.json).
 
 
 
@@ -49,6 +49,7 @@ Its exporter reads the numerical features and full-word boundaries from `gematri
 - **Use the values in your own research:** follow [Getting started](docs/getting-started.md) to download and load the dataset.
 - **See a worked analysis:** open the [Genesis 1 notebook](genesis1_duplicate_gematria.ipynb) to find words with equal values and inspect their verses.
 - **Understand the calculations:** read [Methods and conventions](docs/methods.md) and the [text representation guide](docs/representations.md).
+- **Explore research use cases:** the [use-case notebooks](docs/examples.md) test equal-value patterns in names, nouns, verbs and objects, construct chains, and adjectives against shuffled baselines.
 - **Reproduce or extend the data:** use the [generation notebook](create_gematria_features.ipynb) or the [command-line instructions](docs/generate.md).
 
 The [documentation overview](docs/index.md) brings these guides together. The [feature catalogue](docs/features.md) lists all published features and their coverage.
@@ -91,13 +92,13 @@ BHSA word slots do not always correspond to complete written words. In Genesis 1
 |---|---|
 | `lexeme` | The normalized dictionary form in BHSA's `lex_utf8` annotation |
 | `word` | The consonants of an individual BHSA word slot |
-| `full` | Consecutive slots joined across empty trailers within a verse; maqaf ends the group |
+| `full` | Consecutive slots joined across empty trailers within a verse; any non-empty trailer (space, maqaf, sof pasuq) ends the group |
 
-Full-form values repeat on every constituent slot. When counting or summing full forms, select only nodes where `node == gem_full_start_ketiv` (or the corresponding qere feature). Otherwise an attached prefix can make you count the same form twice. Suffix letters already present in the source are included; no suffix is appended separately.
+Full-form values repeat on every constituent slot. When counting or summing full forms, keep only slots whose own node ID equals their start value, `F.gem_full_start_ketiv.v(node) == node` (or the corresponding qere feature). Otherwise an attached prefix can make you count the same form twice. Suffix letters already present in the source are included; no suffix is appended separately.
 
 **Ketiv** is the written form. **Qere** uses BHSA's explicitly recorded reading where one exists and otherwise uses the written form. Explicit empty readings remain empty. Lexeme features are shared between readings. The published dataset uses the identity transformation; Atbash and Albam can be generated separately.
 
-A name such as `gem_hechrechi_full_ketiv_ident` therefore tells you the method, representation, reading, and transformation. Audit features retain the normalized input text, group boundaries, and qere status so you can inspect how a value was obtained.
+A name such as `gem_hechrechi_full_ketiv_ident` therefore tells you the method, representation, reading, and transformation. Supporting features retain the normalized input text, group boundaries, and qere status so you can inspect how a value was obtained.
 
 One qere in the pinned source, **Psalm 72:17, node 322495**, contains the literal digits `97`. Its qere word and full-form values are omitted and flagged in `gem_qere_error`; ketiv remains available. An absent value means unavailable, not zero.
 
@@ -144,7 +145,7 @@ For the complete dataset, omit `--limit` and choose a fresh destination:
 python -m gematria_tf.cli --fetch --readings ketiv qere --output output/reproduced/2021
 ```
 
-Both the output directory and its external provenance manifest must be unused. The committed `tf/2021` directory already contains the published dataset. A run targeting `output/sample/2021` puts its manifest at `output/sample/provenance/2021/manifest.json`.
+Both the output directory and its external provenance manifest must be unused. The committed `tf/2021` directory already contains the published dataset, so always pass a fresh `--output`: the default (`tf/2021`) is refused. Without `--readings`, only ketiv is generated. A run targeting `output/sample/2021` puts its manifest at `output/sample/provenance/2021/manifest.json`.
 
 BHSA is downloaded through Text-Fabric into its standard data tree, normally `~/text-fabric-data/github/etcbc/bhsa/tf/2021`. Required source files are checked against the pinned hashes before calculation. The exporter then reloads each generated feature and compares every node/value pair with the calculated result. See [Regenerate or extend](docs/generate.md) for transformations, language filtering, and other options.
 
@@ -169,7 +170,7 @@ To check the committed dataset against BHSA and the worked examples, run `python
 | `tests/` | Numerical examples, normalization, grouping, export/reload, and notebook checks |
 | `output/` | Ignored local samples and generated artifacts |
 
-## Responsible disclosure
+## AI assistance disclosure
 
 This project was created with assistance from OpenAI Codex. The human
 maintainer remains responsible for reviewing, testing, and accepting all code

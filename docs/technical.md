@@ -29,5 +29,3 @@ These pages document the exact definitions and evidence behind the dataset. They
 ## Maintaining this documentation
 
 The site is built from Markdown in `/docs`. The builder keeps reference pages within the site and directs links to dataset and code files to GitHub. See [Building and publishing the site](publishing.md) for the local preview and GitHub Pages setup.
-
-- [Genesis 1 duplicate-gematria notebook](../genesis1_duplicate_gematria.ipynb): a complete native TF download and two-method analysis with a verse table.
